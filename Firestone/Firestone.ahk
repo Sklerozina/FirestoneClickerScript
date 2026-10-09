@@ -1,4 +1,66 @@
 Class Firestone {
+    static Defaults := Map(
+        'name', '',
+        'autorun_if_notfound', 0,
+        'auto_restart_every_hours', 0,
+        'run_string', '',
+        'lvlup_priority', '17',
+        'lvlup_prestige_mode', 'x1',
+        'lvlup_normal_mode', 'x1',
+        'alchemy', '111',
+        'oracle_blessings_priority', 0,
+        'map_missions_priority', 'monster, sea, dragon, scout, adventure, war',
+        'screenshot_crystal', 0,
+        'force_click_map_missions', 0,
+
+        ; Дейли
+        'daily_arena', 1,
+        'daily_tavern', 1,
+        'daily_magazine', 1,
+        'daily_merchant', 1,
+        'daily_crystal', 1,
+        'daily_date', FormatTime(, 'yyyyMMdd'),
+        'daily_chaos_rift', 1,
+        'daily_scarab_free', 1,
+
+        ; коробки
+        'open_boxes', 0,
+        'open_any', 0,
+        'open_common', 0,
+        'open_uncommon', 0,
+        'open_rare', 0,
+        'open_epic', 0,
+        'open_legendary', 0,
+        'open_mythic', 0,
+        'open_wooded', 0,
+        'open_iron', 0,
+        'open_golden', 0,
+        'open_diamond', 0,
+        'open_comet', 0,
+        'open_lunar', 0,
+        'open_solar', 0,
+        'open_mystery_box', 0,
+        'open_oracles_gift', 0,
+
+        ; auto
+        'auto_complete_quests', 0,
+        'auto_research', 0,
+        'auto_blessings', 0,
+        'auto_arena', 0,
+        'auto_tavern', 0,
+        'auto_tavern_daily_roll', 0,
+        'auto_mailbox', 0,
+        'auto_merchant', 0,
+        'auto_merchant_sell_items', 0,
+        'auto_guild_crystal', 0,
+        'auto_events', 0,
+        'auto_enlightenment', 0,
+        'auto_chaos_rift', 0,
+        'auto_guard_holy_upgrade', 0,
+        'auto_map_refresh_gems', 0,
+        'auto_scarab_game', 0,
+    )
+
 	Buttons := {
 		Green: Button(this, 0x0AA008),
 		Red: Button(this, 0xE7473F),
@@ -87,67 +149,7 @@ Class Firestone {
     
         this.Settings := Settings.Section(ProcessPath)
     
-        defaults := Map(
-            'name', '',
-            'autorun_if_notfound', 0,
-            'auto_restart_every_hours', 0,
-            'run_string', '',
-            'lvlup_priority', '17',
-            'lvlup_prestige_mode', 'x1',
-            'lvlup_normal_mode', 'x1',
-            'alchemy', '111',
-            'oracle_blessings_priority', 0,
-            'map_missions_priority', 'monster, sea, dragon, scout, adventure, war',
-            'screenshot_crystal', 0,
-            'force_click_map_missions', 0,
-            
-            ; Дейли
-            'daily_arena', 1,
-            'daily_tavern', 1,
-            'daily_magazine', 1,
-            'daily_merchant', 1,
-            'daily_crystal', 1,
-            'daily_date', FormatTime(, 'yyyyMMdd'),
-            'daily_chaos_rift', 1,
-            'daily_scarab_free', 1,
-            
-            ; коробки
-            'open_boxes', 0,
-            'open_any', 0,
-            'open_common', 0,
-            'open_uncommon', 0,
-            'open_rare', 0,
-            'open_epic', 0,
-            'open_legendary', 0,
-            'open_mythic', 0,
-            'open_wooded', 0,
-            'open_iron', 0,
-            'open_golden', 0,
-            'open_diamond', 0,
-            'open_comet', 0,
-            'open_lunar', 0,
-            'open_solar', 0,
-            'open_mystery_box', 0,
-            'open_oracles_gift', 0,
-
-            ; auto
-            'auto_complete_quests', 0,
-            'auto_research', 0,
-            'auto_blessings', 0,
-            'auto_arena', 0,
-            'auto_tavern', 0,
-            'auto_tavern_daily_roll', 0,
-            'auto_mailbox', 0,
-            'auto_merchant', 0,
-            'auto_merchant_sell_items', 0,
-            'auto_guild_crystal', 0,
-            'auto_events', 0,
-            'auto_enlightenment', 0,
-            'auto_chaos_rift', 0,
-            'auto_guard_holy_upgrade', 0,
-            'auto_map_refresh_gems', 0,
-            'auto_scarab_game', 0,
-        )
+        defaults := Firestone.Defaults
     
         for key, value in defaults {
             if !this.Settings.Has(key)

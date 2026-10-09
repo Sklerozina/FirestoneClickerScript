@@ -11,6 +11,7 @@ If !IsSet(Firestone_WorkingDir)
 #Include Settings.ahk
 #Include Tools.ahk
 #Include Logs.ahk
+#Include SettingsGui.ahk
 
 Settings := Ini(Firestone_WorkingDir '\settings.ini')
 
@@ -71,11 +72,17 @@ if Settings.Section('GENERAL').Get('TELEGRAM_CHAT_ID', 'none') == 'none'
 if Settings.Section('GLOBAL').Get('EVENT_MODE', 'none') == 'none'
 	Settings.Section('GLOBAL').Set('EVENT_MODE', 0)
 
+if Settings.Section('GENERAL').Get('show_gui_on_start', 'none') == 'none'
+	Settings.Section('GENERAL').Set('show_gui_on_start', 1)
+
 DebugLog := Logs(Firestone_WorkingDir '\Logs\')
 If Settings.Section('GENERAL').Get('debug', 0) {
 	FirestoneController.Menu.Rename("Включить логи", 'Выключить логи')
 	DebugLog.Enable()
 }
+
+A_TrayMenu.Add()
+A_TrayMenu.Add("Настройки", (*) => SettingsGui.Show())
 
 #HotIf WinActive("ahk_exe Firestone.exe")
 ^+c::{
@@ -191,6 +198,7 @@ RunOnOff() {
     static toggled := false
 	
     toggled := !toggled
+    FirestoneController.running := toggled
 
 	if !toggled {
 		Tp "Скрипт приостановлен."
@@ -457,3 +465,6 @@ Tp(text, timeout := -2000) {
 	ToolTip text
 	SetTimer () => ToolTip(), timeout
 }
+
+if Settings.Section('GENERAL').Get('show_gui_on_start', 1)
+	SettingsGui.Show()

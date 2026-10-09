@@ -2,6 +2,7 @@ Class FirestoneController {
     static Firestones := Map()
     static Menu := FirestoneMenu()
     static prestige_mode := false
+    static running := false
 
     static __New() {
         this.FindAllWindows()
@@ -48,7 +49,20 @@ Class FirestoneController {
         return this.GetFirestone(window)
     }
 
+    static ResolveTarget(args*) {
+        for a in args
+        {
+            if a is Firestone
+                return a
+        }
+
+        return this.GetFirestoneCursor()
+    }
+
     static RunSingle(Firestone, Method) {
+        if !Firestone
+            return
+
         try
         {
             Firestone.BackToMainScreen()
@@ -61,13 +75,17 @@ Class FirestoneController {
         }
     }
 
-    static RunMailbox(*) {
-        Firestone := this.GetFirestoneCursor()
+    static RunMailbox(args*) {
+        Firestone := this.ResolveTarget(args*)
+        if !Firestone
+            return
         this.RunSingle(Firestone, ObjBindMethod(Firestone.Mailbox, 'Do', true))
     }
 
-    static RunGuard(*) {
-        Firestone := this.GetFirestoneCursor()
+    static RunGuard(args*) {
+        Firestone := this.ResolveTarget(args*)
+        if !Firestone
+            return
         try
         {
             Firestone.BackToMainScreen()
@@ -82,23 +100,31 @@ Class FirestoneController {
         }
     }
 
-    static RunHerosUpgrades(*) {
-        Firestone := this.GetFirestoneCursor()
+    static RunHerosUpgrades(args*) {
+        Firestone := this.ResolveTarget(args*)
+        if !Firestone
+            return
         this.RunSingle(Firestone, ObjBindMethod(Firestone.HerosUpgrades, 'Do'))
     }
 
-    static RunBags(*) {
-        Firestone := this.GetFirestoneCursor()
+    static RunBags(args*) {
+        Firestone := this.ResolveTarget(args*)
+        if !Firestone
+            return
         this.RunSingle(Firestone, ObjBindMethod(Firestone.Bags, 'Do'))
     }
 
-    static RunBagsColors(*) {
-        Firestone := this.GetFirestoneCursor()
+    static RunBagsColors(args*) {
+        Firestone := this.ResolveTarget(args*)
+        if !Firestone
+            return
         this.RunSingle(Firestone, ObjBindMethod(Firestone.Bags.Chests, 'WriteColors'))
     }
 
-    static RunEvents(*) {
-        Firestone := this.GetFirestoneCursor()
+    static RunEvents(args*) {
+        Firestone := this.ResolveTarget(args*)
+        if !Firestone
+            return
         this.RunSingle(Firestone, ObjBindMethod(Firestone.Events, 'Do'))
     }
 }

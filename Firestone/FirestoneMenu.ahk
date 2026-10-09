@@ -14,6 +14,9 @@ Class FirestoneMenu extends Menu {
         this.Add("Режим событий", (*) => (
             EventModeOnOff()
         ))
+        this.Add("Настройки…", (*) => (
+            SettingsGui.Show()
+        ))
 
         this.Add()
         this.Add('Действия', this.FirestoneRunMenu)
