@@ -1,0 +1,19 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "ahk": {
+      "type": "local",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "G:\\MPC\\ahk-mcp\\dist\\index.js"
+      ],
+      "environment": {
+        "NODE_ENV": "production",
+        "AHK_MCP_LOG_LEVEL": "warn",
+        "AHK_MCP_TOOLSETS": "core",
+        "AHK_MCP_SCRIPT_DIR": "."
+      },
+      "enabled": true
+    }
+  }
+}

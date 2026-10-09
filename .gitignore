@@ -1,3 +1,4 @@
 settings.ini
 Logs/*.txt
+Logs/*.log
 .vscode/*
