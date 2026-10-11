@@ -8,10 +8,12 @@ Class FirestoneController {
     static saved_mouse_position_y := 0
     static last_run := 0
     static DoWorkTimer := ""
+    static StartTimer := ""
     static PrestigeTimer := ""
 
     static __New() {
         this.DoWorkTimer := ObjBindMethod(this, "DoWork")
+        this.StartTimer := ObjBindMethod(this, "DoWork", true)
         this.PrestigeTimer := ObjBindMethod(this, "DoPrestigeUpgrades")
         this.FindAllWindows()
     }
@@ -162,6 +164,7 @@ Class FirestoneController {
             Tp "Скрипт приостановлен."
             this.Menu.Uncheck('Выключить')
             this.Menu.Rename('Выключить', 'Включить')
+            SetTimer this.StartTimer, 0
             SetTimer this.DoWorkTimer, 0
         }
 
@@ -175,7 +178,7 @@ Class FirestoneController {
             this.saved_mouse_position_y := my
 
             SetTimer(this.DoWorkTimer, 300000)
-            SetTimer(ObjBindMethod(this, "DoWork", true), -1000)
+            SetTimer(this.StartTimer, -1000)
         }
 
         this.Gui.Sync()
@@ -261,6 +264,9 @@ Class FirestoneController {
 
     static DoWork(force := false) {
         static delay := 300000
+
+        if !this.running
+            return
 
         Thread("NoTimers") ; Чтобы задача не прерывалась другими таймерами
         this.FindAllWindows()
@@ -365,13 +371,15 @@ Class FirestoneController {
 
             this.last_run := A_Now
             delay := 300000
-            SetTimer this.DoWorkTimer, delay ; Если мышь не двигалась, то продолжаем через 5 минут
+            if this.running
+                SetTimer this.DoWorkTimer, delay ; Если мышь не двигалась, то продолжаем через 5 минут
         }
         else
         {
             DebugLog.Log('Мышь двигалась или были нажатия клавиатуры. Работа отложена.', "`n")
             delay := 120000
-            SetTimer this.DoWorkTimer, delay ; Если мышь двигалась, то следующий раз будет через 2 минуты
+            if this.running
+                SetTimer this.DoWorkTimer, delay ; Если мышь двигалась, то следующий раз будет через 2 минуты
         }
 
         MouseGetPos(&mx, &my)
