@@ -34,10 +34,10 @@ Class SettingsGui {
     }
 
     static Build() {
-        g := Gui(, "Настройки — Firestone Clicker " AppVersion)
+        g := Gui(, "Настройки — Firestone Clicker")
         g.SetFont("s9")
 
-        tab := g.Add("Tab3", "x10 y10 w800 h700", ["Общие", "Игра", "Действия"])
+        tab := g.Add("Tab3", "x10 y10 w800 h700", ["Общие", "Игра", "Telegram"])
         this.ctl['tab'] := tab
 
         tab.UseTab(1)
@@ -47,7 +47,7 @@ Class SettingsGui {
         this.BuildGame(g)
 
         tab.UseTab(3)
-        this.BuildActions(g)
+        this.BuildTelegram(g)
 
         tab.UseTab()
 
@@ -56,19 +56,46 @@ Class SettingsGui {
     }
 
     static BuildGeneral(g) {
-        g.Add("GroupBox", "x20 y45 w520 h235", "[GENERAL]")
-        this.Labeled(g, "GENERAL", "BOT_TOKEN", "text", "BOT_TOKEN:", 35, 75, 130, 73, 390)
-        this.Labeled(g, "GENERAL", "TELEGRAM_CHAT_ID", "text", "TELEGRAM_CHAT_ID:", 35, 105, 160, 103, 360)
-        this.Labeled(g, "GENERAL", "PROXY_IP", "text", "PROXY_IP:", 35, 135, 130, 133, 200)
-        this.Labeled(g, "GENERAL", "PROXY_PORT", "text", "PROXY_PORT:", 35, 165, 130, 163, 100)
-        this.AddCheck(g, "GENERAL", "debug", "Вести логи действий (debug)", 35, 200, 480)
-        this.AddCheck(g, "GENERAL", "show_gui_on_start", "Показывать это окно настроек при запуске скрипта", 35, 230, 480)
+        g.Add("GroupBox", "x20 y45 w520 h130", "Основные")
+        this.AddCheck(g, "GENERAL", "debug", "Вести логи действий (debug)", 35, 75, 480)
+        this.AddCheck(g, "GENERAL", "show_gui_on_start", "Показывать это окно настроек при запуске скрипта", 35, 105, 480)
 
-        g.Add("GroupBox", "x20 y295 w520 h90", "[GLOBAL]")
-        this.AddCheck(g, "GLOBAL", "EVENT_MODE", "Режим событий (EVENT_MODE)", 35, 325, 480)
-        g.Add("Text", "x35 y355 w490", "То же, что пункт «Режим событий» в меню по правому клику.")
+        g.Add("GroupBox", "x20 y195 w520 h90", "Глобальные")
+        this.AddCheck(g, "GLOBAL", "EVENT_MODE", "Режим событий (EVENT_MODE)", 35, 225, 480)
 
-        g.Add("Text", "x20 y405 w520", "Изменения сохраняются в settings.ini сразу же.")
+        g.Add("GroupBox", "x20 y305 w520 h210", "Управление скриптом")
+        btnRun := g.Add("Button", "x35 y335 w220 h30", "Включить")
+        btnRun.OnEvent("Click", ObjBindMethod(this, "DoAction", "run"))
+        this.ctl['btnRun'] := btnRun
+
+        cbPrestige := g.Add("CheckBox", "x35 y380 w300", "Режим престижа")
+        cbPrestige.OnEvent("Click", ObjBindMethod(this, "DoAction", "prestige"))
+        this.ctl['cbPrestige'] := cbPrestige
+
+        btnLogs := g.Add("Button", "x35 y415 w220 h28", "Включить логи")
+        btnLogs.OnEvent("Click", ObjBindMethod(this, "DoAction", "logs"))
+        this.ctl['btnLogs'] := btnLogs
+        btnReload := g.Add("Button", "x35 y447 w220 h28", "Перезапустить скрипт")
+        btnReload.OnEvent("Click", ObjBindMethod(this, "DoAction", "reload"))
+
+        g.Add("GroupBox", "x560 y45 w245 h210", "Состояние")
+        g.Add("Text", "x575 y75 w215", "Скрипт:")
+        status := g.Add("Text", "x575 y95 w215", "—")
+        status.SetFont("s10 bold")
+        this.ctl['status'] := status
+    }
+
+    static BuildTelegram(g) {
+        g.Add("GroupBox", "x20 y45 w780 h270", "Уведомления в Telegram")
+        this.Labeled(g, "GENERAL", "BOT_TOKEN", "text", "Токен бота:", 35, 80, 200, 78, 560)
+        g.Add("Text", "x35 y110 w730", "Берётся у бота @BotFather в Telegram (команда /newbot).")
+
+        this.Labeled(g, "GENERAL", "TELEGRAM_CHAT_ID", "text", "ID чата:", 35, 150, 200, 148, 560)
+        g.Add("Text", "x35 y180 w730", "ID пользователя или группы, которому приходят сообщения. Например, узнать свой у бота @username_to_id_bot.")
+
+        g.Add("GroupBox", "x20 y335 w780 h150", "Прокси (если Telegram недоступен)")
+        this.Labeled(g, "GENERAL", "PROXY_IP", "text", "IP-адрес:", 35, 370, 200, 368, 200)
+        this.Labeled(g, "GENERAL", "PROXY_PORT", "text", "Порт:", 35, 400, 200, 398, 100)
     }
 
     static BuildGame(g) {
@@ -172,55 +199,6 @@ Class SettingsGui {
         btnDailyReset := g.Add("Button", "x585 y676 w140 h24", "Сбросить дейлики")
         btnDailyDone.OnEvent("Click", ObjBindMethod(this, "DoAction", "daily_done"))
         btnDailyReset.OnEvent("Click", ObjBindMethod(this, "DoAction", "daily_reset"))
-    }
-
-    static BuildActions(g) {
-        g.Add("Text", "x30 y50 w350", "Управление скриптом:")
-        btnRun := g.Add("Button", "x30 y75 w220 h30", "Включить")
-        btnRun.OnEvent("Click", ObjBindMethod(this, "DoAction", "run"))
-        this.ctl['btnRun'] := btnRun
-
-        cbPrestige := g.Add("CheckBox", "x30 y115 w300", "Режим престижа")
-        cbPrestige.OnEvent("Click", ObjBindMethod(this, "DoAction", "prestige"))
-        this.ctl['cbPrestige'] := cbPrestige
-
-        cbEvents := g.Add("CheckBox", "x30 y145 w300", "Режим событий")
-        cbEvents.OnEvent("Click", ObjBindMethod(this, "DoAction", "events_mode"))
-        this.ctl['cbEvents'] := cbEvents
-
-        g.Add("Text", "x30 y195 w350", "Действия в игре:")
-        actions := [
-            ["Проверить события", "act_events", 30, 220],
-            ["Проверить почту", "act_mailbox", 240, 220],
-            ["Прокачка стража", "act_guard", 30, 252],
-            ["Прокачать героев", "act_heroes", 240, 252],
-            ["Открыть сундуки", "act_bags", 30, 284],
-            ["Сканировать цвета в сумках", "act_colors", 240, 284]
-        ]
-        for item in actions {
-            b := g.Add("Button", "x" item[3] " y" item[4] " w200 h28", item[1])
-            b.OnEvent("Click", ObjBindMethod(this, "DoAction", item[2]))
-        }
-
-        g.Add("Text", "x30 y340 w350", "Дейлики:")
-        btnDone := g.Add("Button", "x30 y365 w300 h28", "Пометить все дейлики сделанными")
-        btnDone.OnEvent("Click", ObjBindMethod(this, "DoAction", "daily_done"))
-        btnReset := g.Add("Button", "x30 y397 w300 h28", "Сбросить дейлики (сделать все ещё раз)")
-        btnReset.OnEvent("Click", ObjBindMethod(this, "DoAction", "daily_reset"))
-
-        g.Add("Text", "x30 y450 w350", "Прочее:")
-        btnLogs := g.Add("Button", "x30 y475 w300 h28", "Включить логи")
-        btnLogs.OnEvent("Click", ObjBindMethod(this, "DoAction", "logs"))
-        this.ctl['btnLogs'] := btnLogs
-        btnReload := g.Add("Button", "x30 y507 w300 h28", "Перезапустить скрипт")
-        btnReload.OnEvent("Click", ObjBindMethod(this, "DoAction", "reload"))
-
-        g.Add("GroupBox", "x430 y45 w350 h180", "Состояние")
-        g.Add("Text", "x445 y75 w320", "Скрипт:")
-        status := g.Add("Text", "x445 y95 w320", "—")
-        status.SetFont("s10 bold")
-        this.ctl['status'] := status
-        g.Add("Text", "x445 y130 w320 h80", "Кнопки действий повторяют пункты меню по правому клику. Действие выполняется для игры под курсором, а если курсор не над игрой — для первого найденного окна.")
     }
 
     static AddInput(g, section, key, type, x, y, w, values := "", labels := "") {
@@ -392,7 +370,6 @@ Class SettingsGui {
     static FillActions() {
         this.ctl['btnRun'].Text := FirestoneController.running ? "Выключить скрипт" : "Включить скрипт"
         this.ctl['cbPrestige'].Value := FirestoneController.prestige_mode ? 1 : 0
-        this.ctl['cbEvents'].Value := this.ToInt(Settings.Section("GLOBAL").Get("EVENT_MODE", 0)) ? 1 : 0
         this.ctl['btnLogs'].Text := DebugLog.enabled ? "Выключить логи" : "Включить логи"
         this.ctl['status'].Text := FirestoneController.running ? "Работает" : "Остановлен"
     }
@@ -546,51 +523,9 @@ Class SettingsGui {
                 SetAllDailyUncomplete()
             case "reload":
                 Reload()
-            default:
-                this.RunGameAction(name)
-                return
         }
 
         this.Refresh()
-    }
-
-    static RunGameAction(name) {
-        f := this.TargetFirestone()
-        if !f {
-            Tp("Игра не найдена")
-            return
-        }
-
-        switch name {
-            case "act_events":
-                FirestoneController.RunEvents(f)
-            case "act_mailbox":
-                FirestoneController.RunMailbox(f)
-            case "act_guard":
-                FirestoneController.RunGuard(f)
-            case "act_heroes":
-                FirestoneController.RunHerosUpgrades(f)
-            case "act_bags":
-                FirestoneController.RunBags(f)
-            case "act_colors":
-                FirestoneController.RunBagsColors(f)
-        }
-    }
-
-    static TargetFirestone() {
-        FirestoneController.FindAllWindows()
-
-        MouseGetPos(,, &win)
-        try path := WinGetProcessPath(win)
-        if IsSet(path) && FirestoneController.Firestones.Has(path)
-            return FirestoneController.Firestones[path]
-
-        for p, f in FirestoneController.Firestones {
-            if f.Window.Exist()
-                return f
-        }
-
-        return false
     }
 
     static ToInt(v, d := 0) {
