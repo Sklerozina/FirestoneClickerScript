@@ -1,20 +1,20 @@
 Class SettingsGui {
-    static gui := ""
-    static gctl := Map()
-    static fctl := Map()
-    static ctl := Map()
-    static alchemy := []
-    static sections := []
-    static last_section := ""
-    static loading := false
-    static map_items := []
-    static mode_values := ["", "x1", "max"]
-    static mode_labels := ["(не менять)", "x1", "max"]
-    static chaos_values := [0, 1, 2]
-    static chaos_labels := ["0 — выключено", "1 — полностью (дейлик)", "2 — быстро (один клик)"]
-    static mission_types := ["shadows", "titans", "monster", "sea", "dragon", "scout", "adventure", "war"]
+    gui := ""
+    gctl := Map()
+    fctl := Map()
+    ctl := Map()
+    alchemy := []
+    sections := []
+    last_section := ""
+    loading := false
+    map_items := []
+    mode_values := ["", "x1", "max"]
+    mode_labels := ["(не менять)", "x1", "max"]
+    chaos_values := [0, 1, 2]
+    chaos_labels := ["0 — выключено", "1 — полностью (дейлик)", "2 — быстро (один клик)"]
+    mission_types := ["shadows", "titans", "monster", "sea", "dragon", "scout", "adventure", "war"]
 
-    static Show() {
+    Show() {
         first := !IsObject(this.gui)
 
         if first
@@ -28,12 +28,12 @@ Class SettingsGui {
             this.gui.Show()
     }
 
-    static OnClose(g, *) {
+    OnClose(g, *) {
         g.Hide()
         return true
     }
 
-    static Build() {
+    Build() {
         g := Gui(, "Настройки — Firestone Clicker")
         g.SetFont("s9")
 
@@ -55,7 +55,7 @@ Class SettingsGui {
         this.gui := g
     }
 
-    static BuildGeneral(g) {
+    BuildGeneral(g) {
         g.Add("GroupBox", "x20 y45 w520 h130", "Основные")
         this.AddCheck(g, "GENERAL", "debug", "Вести логи действий (debug)", 35, 75, 480)
         this.AddCheck(g, "GENERAL", "show_gui_on_start", "Показывать это окно настроек при запуске скрипта", 35, 105, 480)
@@ -85,7 +85,7 @@ Class SettingsGui {
         this.ctl['status'] := status
     }
 
-    static BuildTelegram(g) {
+    BuildTelegram(g) {
         g.Add("GroupBox", "x20 y45 w780 h270", "Уведомления в Telegram")
         this.Labeled(g, "GENERAL", "BOT_TOKEN", "text", "Токен бота:", 35, 80, 200, 78, 560)
         g.Add("Text", "x35 y110 w730", "Берётся у бота @BotFather в Telegram (команда /newbot).")
@@ -98,7 +98,7 @@ Class SettingsGui {
         this.Labeled(g, "GENERAL", "PROXY_PORT", "text", "Порт:", 35, 400, 200, 398, 100)
     }
 
-    static BuildGame(g) {
+    BuildGame(g) {
         g.Add("Text", "x20 y48", "Игра:")
         combo := g.Add("ComboBox", "x65 y45 w440")
         this.ctl['combo'] := combo
@@ -201,7 +201,7 @@ Class SettingsGui {
         btnDailyReset.OnEvent("Click", ObjBindMethod(this, "DoAction", "daily_reset"))
     }
 
-    static AddInput(g, section, key, type, x, y, w, values := "", labels := "") {
+    AddInput(g, section, key, type, x, y, w, values := "", labels := "") {
         if type == "ddl"
             c := g.Add("DropDownList", "x" x " y" y " w" w, labels)
         else if type == "ro"
@@ -222,13 +222,13 @@ Class SettingsGui {
         return c
     }
 
-    static Labeled(g, section, key, type, label, lx, ly, x, y, w, values := "", labels := "") {
+    Labeled(g, section, key, type, label, lx, ly, x, y, w, values := "", labels := "") {
         if label != ""
             g.Add("Text", "x" lx " y" (ly + 2), label)
         return this.AddInput(g, section, key, type, x, y, w, values, labels)
     }
 
-    static AddCheck(g, section, key, text, x, y, w) {
+    AddCheck(g, section, key, text, x, y, w) {
         c := g.Add("CheckBox", "x" x " y" y " w" w, text)
 
         meta := {c: c, t: "chk", s: section}
@@ -241,7 +241,7 @@ Class SettingsGui {
         return c
     }
 
-    static Refresh() {
+    Refresh() {
         if !IsObject(this.gui)
             return
 
@@ -254,7 +254,7 @@ Class SettingsGui {
         this.loading := false
     }
 
-    static FillSections() {
+    FillSections() {
         combo := this.ctl['combo']
         combo.Delete()
         this.sections := []
@@ -284,14 +284,14 @@ Class SettingsGui {
         combo.Value := idx
     }
 
-    static FillGeneral() {
+    FillGeneral() {
         for key, m in this.gctl {
             sec := Settings.Section(m.s)
             this.SetCtl(m, sec.Has(key) ? sec.Get(key) : "")
         }
     }
 
-    static FillGame() {
+    FillGame() {
         name := this.last_section
 
         for key, m in this.fctl {
@@ -314,7 +314,7 @@ Class SettingsGui {
         this.FillMapList(String(mv))
     }
 
-    static SetCtl(m, val) {
+    SetCtl(m, val) {
         c := m.c
         switch m.t {
             case "chk":
@@ -334,7 +334,7 @@ Class SettingsGui {
         }
     }
 
-    static FillMapList(val) {
+    FillMapList(val) {
         raw := []
         Loop Parse val, ",", " `t`n`r"
         {
@@ -359,7 +359,7 @@ Class SettingsGui {
         lb.Value := 0
     }
 
-    static HasStr(arr, s) {
+    HasStr(arr, s) {
         for v in arr {
             if v == s
                 return true
@@ -367,14 +367,14 @@ Class SettingsGui {
         return false
     }
 
-    static FillActions() {
+    FillActions() {
         this.ctl['btnRun'].Text := FirestoneController.running ? "Выключить скрипт" : "Включить скрипт"
         this.ctl['cbPrestige'].Value := FirestoneController.prestige_mode ? 1 : 0
         this.ctl['btnLogs'].Text := DebugLog.enabled ? "Выключить логи" : "Включить логи"
         this.ctl['status'].Text := FirestoneController.running ? "Работает" : "Остановлен"
     }
 
-    static OnSectionChange(*) {
+    OnSectionChange(*) {
         if this.loading
             return
 
@@ -387,7 +387,7 @@ Class SettingsGui {
         }
     }
 
-    static OnChange(section, key, type, c, meta, *) {
+    OnChange(section, key, type, c, meta, *) {
         if this.loading
             return
 
@@ -428,7 +428,7 @@ Class SettingsGui {
         }
     }
 
-    static SetDebug(v) {
+    SetDebug(v) {
         if v {
             DebugLog.Enable()
             Settings.Section("GENERAL").Set("debug", 1)
@@ -441,7 +441,7 @@ Class SettingsGui {
         this.FillActions()
     }
 
-    static SetEventMode(v) {
+    SetEventMode(v) {
         if v {
             Settings.Section("GLOBAL").Set("EVENT_MODE", 1)
             try FirestoneController.Menu.Check("Режим событий")
@@ -452,7 +452,7 @@ Class SettingsGui {
         this.FillActions()
     }
 
-    static OnAlchemy(c, *) {
+    OnAlchemy(c, *) {
         if this.loading || this.last_section == ""
             return
 
@@ -463,7 +463,7 @@ Class SettingsGui {
         Settings.Section(this.last_section).Set("alchemy", s)
     }
 
-    static MapMove(dir, *) {
+    MapMove(dir, *) {
         if this.loading || this.last_section == ""
             return
 
@@ -491,7 +491,7 @@ Class SettingsGui {
         this.SaveMapPriority()
     }
 
-    static SaveMapPriority() {
+    SaveMapPriority() {
         out := ""
         first := true
         for s in this.map_items {
@@ -504,23 +504,23 @@ Class SettingsGui {
         Settings.Section(this.last_section).Set("map_missions_priority", out)
     }
 
-    static DoAction(name, *) {
+    DoAction(name, *) {
         if this.loading
             return
 
         switch name {
             case "run":
-                RunOnOff()
+                FirestoneController.RunOnOff()
             case "prestige":
-                PrestigeModeOnOff()
+                FirestoneController.PrestigeModeOnOff()
             case "events_mode":
-                EventModeOnOff()
+                FirestoneController.EventModeOnOff()
             case "logs":
-                LogsOnOff()
+                FirestoneController.LogsOnOff()
             case "daily_done":
-                SetAllDailyComplete()
+                FirestoneController.SetAllDailyComplete()
             case "daily_reset":
-                SetAllDailyUncomplete()
+                FirestoneController.SetAllDailyUncomplete()
             case "reload":
                 Reload()
         }
@@ -528,7 +528,7 @@ Class SettingsGui {
         this.Refresh()
     }
 
-    static ToInt(v, d := 0) {
+    ToInt(v, d := 0) {
         if v == ""
             return d
 

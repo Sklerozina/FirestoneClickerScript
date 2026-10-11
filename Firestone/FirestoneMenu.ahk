@@ -6,16 +6,16 @@ Class FirestoneMenu extends Menu {
         this.Disable(AppVersion)
         this.Add()
         this.Add("Включить", (*) => (
-            RunOnOff()
+            FirestoneController.RunOnOff()
         )) ; вкл/выкл
         this.Add("Режим престижа", (*) => (
-            PrestigeModeOnOff()
+            FirestoneController.PrestigeModeOnOff()
         ))
         this.Add("Режим событий", (*) => (
-            EventModeOnOff()
+            FirestoneController.EventModeOnOff()
         ))
         this.Add("Настройки…", (*) => (
-            SettingsGui.Show()
+            FirestoneController.Gui.Show()
         ))
 
         this.Add()
@@ -23,14 +23,14 @@ Class FirestoneMenu extends Menu {
         
         this.Add()
         this.Add("Пометить все дейлики сделанными", (*) => (
-            SetAllDailyComplete()
+            FirestoneController.SetAllDailyComplete()
         ))
         this.Add("Сбросить дейлики (Сделать все ещё раз)", (*) => (
-            SetAllDailyUncomplete()
+            FirestoneController.SetAllDailyUncomplete()
         ))
         this.Add()
         this.Add("Включить логи", (*) => (
-            LogsOnOff()
+            FirestoneController.LogsOnOff()
         ))
         this.Add("Перезапустить скрипт", (*) => (
             Reload()
