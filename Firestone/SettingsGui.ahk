@@ -374,6 +374,14 @@ Class SettingsGui {
         this.ctl['status'].Text := FirestoneController.running ? "Работает" : "Остановлен"
     }
 
+    Sync() {
+        if !IsObject(this.gui)
+            return
+
+        this.FillGeneral()
+        this.FillActions()
+    }
+
     OnSectionChange(*) {
         if this.loading
             return

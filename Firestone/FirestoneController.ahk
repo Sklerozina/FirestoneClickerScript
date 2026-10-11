@@ -148,6 +148,8 @@ Class FirestoneController {
             DebugLog.Enable()
             Settings.Section('GENERAL').Set('debug', 1)
         }
+
+        this.Gui.Sync()
     }
 
     static RunOnOff() {
@@ -175,6 +177,8 @@ Class FirestoneController {
             SetTimer(this.DoWorkTimer, 300000)
             SetTimer(ObjBindMethod(this, "DoWork", true), -1000)
         }
+
+        this.Gui.Sync()
     }
 
     static PrestigeModeOnOff() {
@@ -196,6 +200,8 @@ Class FirestoneController {
             this.Menu.Uncheck('Режим престижа')
             SetTimer this.PrestigeTimer, 0
         }
+
+        this.Gui.Sync()
     }
 
     static EventModeOnOff() {
@@ -212,6 +218,8 @@ Class FirestoneController {
             this.Menu.Uncheck('Режим событий')
             Settings.Section('GLOBAL').Set('EVENT_MODE', 0)
         }
+
+        this.Gui.Sync()
     }
 
     static SetAllDailyComplete() {
