@@ -60,25 +60,25 @@ Class SettingsGui {
         this.AddCheck(g, "GENERAL", "debug", "Вести логи действий (debug)", 35, 75, 480)
         this.AddCheck(g, "GENERAL", "show_gui_on_start", "Показывать это окно настроек при запуске скрипта", 35, 105, 480)
 
-        g.Add("GroupBox", "x20 y195 w520 h90", "Глобальные")
+        g.Add("GroupBox", "x20 y195 w520 h130", "Глобальные")
         this.AddCheck(g, "GLOBAL", "EVENT_MODE", "Режим событий (EVENT_MODE)", 35, 225, 480)
 
-        g.Add("GroupBox", "x20 y305 w520 h210", "Управление скриптом")
-        btnRun := g.Add("Button", "x35 y335 w220 h30", "Включить")
-        btnRun.OnEvent("Click", ObjBindMethod(this, "DoAction", "run"))
-        this.ctl['btnRun'] := btnRun
-
-        cbPrestige := g.Add("CheckBox", "x35 y380 w300", "Режим престижа")
+        cbPrestige := g.Add("CheckBox", "x35 y255 w300", "Режим престижа")
         cbPrestige.OnEvent("Click", ObjBindMethod(this, "DoAction", "prestige"))
         this.ctl['cbPrestige'] := cbPrestige
 
-        btnLogs := g.Add("Button", "x35 y415 w220 h28", "Включить логи")
+        g.Add("GroupBox", "x20 y345 w520 h170", "Управление скриптом")
+        btnRun := g.Add("Button", "x35 y375 w220 h30", "Включить")
+        btnRun.OnEvent("Click", ObjBindMethod(this, "DoAction", "run"))
+        this.ctl['btnRun'] := btnRun
+
+        btnLogs := g.Add("Button", "x35 y420 w220 h28", "Включить логи")
         btnLogs.OnEvent("Click", ObjBindMethod(this, "DoAction", "logs"))
         this.ctl['btnLogs'] := btnLogs
-        btnReload := g.Add("Button", "x35 y447 w220 h28", "Перезапустить скрипт")
+        btnReload := g.Add("Button", "x35 y452 w220 h28", "Перезапустить скрипт")
         btnReload.OnEvent("Click", ObjBindMethod(this, "DoAction", "reload"))
 
-        g.Add("GroupBox", "x560 y45 w245 h210", "Состояние")
+        g.Add("GroupBox", "x560 y45 w245 h150", "Состояние")
         g.Add("Text", "x575 y75 w215", "Скрипт:")
         status := g.Add("Text", "x575 y95 w215", "—")
         status.SetFont("s10 bold")
