@@ -164,8 +164,8 @@ Class FirestoneController {
             Tp "Скрипт приостановлен."
             this.Menu.Uncheck('Выключить')
             this.Menu.Rename('Выключить', 'Включить')
-            SetTimer this.StartTimer, 0
-            SetTimer this.DoWorkTimer, 0
+            SetTimer(this.StartTimer, 0)
+            SetTimer(this.DoWorkTimer, 0)
         }
 
         if toggled

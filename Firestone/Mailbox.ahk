@@ -1,12 +1,11 @@
 Class Mailbox {
     Firestone := unset
     mails := [
-        [720, 199],
-        [720, 337],
-        [720, 480],
-        [720, 619],
-        [720, 757],
-        [720, 896],
+        [534, 137], ; 555, 188
+        [534, 280],
+        [534, 424],
+        [534, 569],
+        [534, 714],
     ]
 
     __New(Firestone) {
@@ -51,7 +50,7 @@ Class Mailbox {
 
     CheckMail(x, y) {
         DebugLog.Log('Проверяю письмо в (' x 'x' y ')')
-        if Tools.PixelSearch(x-5, y-20, x+5, y+20, 0xE4CCB2, 1)
+        if Tools.PixelSearch(x, y, x+21, y+51, 0xFFC953, 1)
         {
             DebugLog.Log('Нашёл письмо (' x 'x' y ')')
             this.Firestone.Click(x, y)
@@ -59,7 +58,7 @@ Class Mailbox {
         else
             return false
 
-        if this.Firestone.Buttons.Green.CheckAndClick(1098, 753, 1138, 816)
+        if this.Firestone.Buttons.Green.CheckAndClick(1289, 862, 1315, 914)
         {
             DebugLog.Log('Забрал награду')
             ; Здесь надо сделать проверу на появление второй кнопки для подтверждения получения награды...
