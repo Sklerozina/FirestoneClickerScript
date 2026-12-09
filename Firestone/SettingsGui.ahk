@@ -163,9 +163,10 @@ Class SettingsGui {
             this.AddCheck(g, "GAME", item[2], item[1], 610, y, 185)
             y += 24
         }
-        this.Labeled(g, "GAME", "auto_enlightenment", "num", "Озарение стража (0 = выкл, кликов):", 427, 302, 690, 300, 70)
-        this.Labeled(g, "GAME", "auto_chaos_rift", "ddl", "Хаотический разлом:", 427, 330, 570, 328, 215, this.chaos_values, this.chaos_labels)
-        this.Labeled(g, "GAME", "screenshot_crystal", "num", "Скриншот кристалла, мин (0 = выкл):", 427, 358, 690, 356, 70)
+        this.Labeled(g, "GAME", "auto_enlightenment", "num", "Озарение стража (0 = выкл, кликов):", 427, 296, 690, 294, 70)
+        this.Labeled(g, "GAME", "auto_chaos_rift", "ddl", "Хаотический разлом:", 427, 322, 570, 320, 215, this.chaos_values, this.chaos_labels)
+        this.Labeled(g, "GAME", "screenshot_crystal", "num", "Скриншот кристалла, мин (0 = выкл):", 427, 348, 690, 346, 70)
+        this.AddCheck(g, "GAME", "send_game_to_background", "Отправлять игру в фон после цикла работы", 427, 374, 360)
 
         g.Add("GroupBox", "x415 y408 w385 h118", "Торговец и сундуки")
         this.AddCheck(g, "GAME", "auto_merchant", "Продавать свитки в Лавке редкостей", 427, 434, 360)
