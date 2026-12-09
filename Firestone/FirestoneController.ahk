@@ -357,6 +357,10 @@ Class FirestoneController {
                         Firestone.Events.Do()
                     }
 
+                    if Firestone.Settings.Get('send_game_to_background', 0) == 1 {
+                        Firestone.Window.Deactivate()
+                    }
+
                     DebugLog.Log('==== Закончил работу!', "`n")
                 }
                 catch String as err

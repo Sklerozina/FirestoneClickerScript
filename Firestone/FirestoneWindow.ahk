@@ -103,6 +103,12 @@ Class FirestoneWindow {
         }
     }
 
+    Deactivate() {
+        If WinExist(this.hwid) {
+            WinMoveBottom(this.hwid)
+        }
+    }
+
     IsActive() {
         static active_attempts := 0
 

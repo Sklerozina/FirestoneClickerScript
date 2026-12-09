@@ -12,6 +12,7 @@ Class Firestone {
         'map_missions_priority', 'monster, sea, dragon, scout, adventure, war',
         'screenshot_crystal', 0,
         'force_click_map_missions', 0,
+        'send_game_to_background', 1,
 
         ; Дейли
         'daily_arena', 1,
